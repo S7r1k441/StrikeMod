@@ -1,0 +1,2 @@
+pywebview>=5.0
+numpy>=1.24

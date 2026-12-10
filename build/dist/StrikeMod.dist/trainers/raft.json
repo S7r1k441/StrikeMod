@@ -1,0 +1,152 @@
+{
+  "id": "raft",
+  "name": "Raft",
+  "process": "Raft.exe",
+  "tier": "free",
+  "author": "StrikeMod",
+  "accent": "#1f8fb3",
+  "description": "Survival, movement and item cheats.",
+  "notes": "Load into a world first. Values are found by class and field name (Unity Mono), so they survive most game updates. Takes a few seconds to read the game's data the first time.",
+  "steam_appid": 648800,
+  "cheats": [
+    {
+      "value_type": "float",
+      "id": "health",
+      "name": "Infinite Health",
+      "category": "Survival",
+      "type": "toggle",
+      "address": "mono:Cheat.player>stats>stat_health>value",
+      "value_path": "mono:Cheat.player>stats>stat_health>max",
+      "restore": false,
+      "hotkey": "F1"
+    },
+    {
+      "id": "god",
+      "name": "God Mode",
+      "category": "Survival",
+      "type": "toggle",
+      "address": "mono:Cheat.player>stats>IsInvurnerable",
+      "value_type": "byte",
+      "value": 1,
+      "description": "The game's own invulnerable flag",
+      "tier": "pro"
+    },
+    {
+      "value_type": "float",
+      "id": "hunger",
+      "name": "No Hunger",
+      "category": "Survival",
+      "type": "toggle",
+      "address": "mono:Cheat.player>stats>stat_hunger>Normal>value",
+      "value_path": "mono:Cheat.player>stats>stat_hunger>Normal>max",
+      "restore": false,
+      "hotkey": "F2"
+    },
+    {
+      "value_type": "float",
+      "id": "thirst",
+      "name": "No Thirst",
+      "category": "Survival",
+      "type": "toggle",
+      "address": "mono:Cheat.player>stats>stat_thirst>Normal>value",
+      "value_path": "mono:Cheat.player>stats>stat_thirst>Normal>max",
+      "restore": false,
+      "hotkey": "F3"
+    },
+    {
+      "value_type": "float",
+      "id": "oxygen",
+      "name": "Infinite Oxygen",
+      "category": "Survival",
+      "type": "toggle",
+      "address": "mono:Cheat.player>stats>stat_oxygen>value",
+      "value_path": "mono:Cheat.player>stats>stat_oxygen>max",
+      "restore": false,
+      "hotkey": "F4"
+    },
+    {
+      "value_type": "float",
+      "id": "walk",
+      "name": "Walk Speed",
+      "category": "Movement",
+      "type": "slider",
+      "address": "mono:Cheat.player>controller>normalSpeed",
+      "min": 3,
+      "max": 15,
+      "step": 0.5,
+      "default": 6
+    },
+    {
+      "value_type": "float",
+      "id": "sprint",
+      "name": "Sprint Speed",
+      "category": "Movement",
+      "type": "slider",
+      "address": "mono:Cheat.player>controller>sprintSpeed",
+      "min": 5,
+      "max": 25,
+      "step": 0.5,
+      "default": 10
+    },
+    {
+      "value_type": "float",
+      "id": "swim",
+      "name": "Swim Speed",
+      "category": "Movement",
+      "type": "slider",
+      "address": "mono:Cheat.player>controller>swimSpeed",
+      "min": 3,
+      "max": 20,
+      "step": 0.5,
+      "default": 8
+    },
+    {
+      "value_type": "float",
+      "id": "jump",
+      "name": "Jump Height",
+      "category": "Movement",
+      "type": "slider",
+      "address": "mono:Cheat.player>controller>jumpSpeed",
+      "min": 7,
+      "max": 30,
+      "step": 0.5,
+      "default": 12
+    },
+    {
+      "value_type": "float",
+      "id": "nofall",
+      "name": "No Fall Damage",
+      "category": "Movement",
+      "type": "toggle",
+      "address": "mono:Cheat.player>controller>fallDamageMultiplier",
+      "value": 0
+    },
+    {
+      "id": "durability",
+      "name": "Infinite Durability",
+      "category": "Items",
+      "type": "toggle",
+      "follow": true,
+      "address": "mono:Cheat.player>inventory>hotbar>selectedSlot>itemInstance>uses",
+      "value_path": "mono:Cheat.player>inventory>hotbar>selectedSlot>itemInstance>baseItem>maxUses",
+      "value_type": "4 bytes",
+      "restore": false,
+      "description": "Keeps whatever you're holding at full durability",
+      "hotkey": "F5"
+    },
+    {
+      "id": "stack",
+      "name": "Items Never Run Out",
+      "category": "Items",
+      "type": "toggle",
+      "follow": true,
+      "address": "mono:Cheat.player>inventory>hotbar>selectedSlot>itemInstance>amount",
+      "value_path": "mono:Cheat.player>inventory>hotbar>selectedSlot>itemInstance>baseItem>settings_Inventory>stackSize",
+      "value_type": "4 bytes",
+      "restore": false,
+      "tier": "pro",
+      "description": "Fills the held stack to max (planks, food, scrap...)",
+      "hotkey": "F6"
+    }
+  ]
+}
