@@ -26,9 +26,14 @@ or attach to it in the Scanner and find its health yourself.
   `??` wildcards; fast (aligned) scan; numpy-vectorized.
 - **Cheat table**: freeze, edit, hotkeys, module-relative and pointer-chain addresses
   (`[[game.exe+1A2B]+10]+4C`), save/load, **Make trainer** turns a table into a Games entry.
+- **Unreal support**: UE 4.25+/5 games by object and property name through the engine's own reflection
+  (`ue:GEngine>GameInstance>LocalPlayers[0]>PlayerController>AcknowledgedPawn>...`). Modular builds.
 - **Unity support**: Mono and IL2CPP games by class/field name (`mono:Class.static>field>field`,
   `il2cpp:Namespace.Class.instance>field>list[index]>field`), or IL2CPP via GameAssembly pointer paths.
-- **Supported games**: Practice Target, Lost Bitcoin (IL2CPP), Raft (Mono), Schedule I (IL2CPP).
+- **Supported games**: Practice Target, Lost Bitcoin (IL2CPP), Raft (Mono), Schedule I (IL2CPP),
+  The Forest (legacy Mono), Skyrim Special Edition (Creation Engine), SHRED A BILLION (IL2CPP),
+  How to Fish (Mono), Risk of Rain 2 (Mono), House Flipper (Mono, obfuscated), Dead Space 2 (32-bit, pointer paths),
+  Satisfactory (Unreal Engine 5).
 - **Plans**: Free / Pro feature gating, license keys with expiry.
 
 ## Layout
@@ -36,8 +41,10 @@ or attach to it in the Scanner and find its health yourself.
 ```
 strikemod/
   memory.py     Win32 process access: open, read/write, regions, modules, pointers, AOB
-  mono.py       Unity Mono class/field resolver (external, by name)
+  mono.py       Unity Mono class/field resolver (external, by name; bdwgc + legacy mono.dll)
+  creation.py   Bethesda Creation Engine terms: $player, form(ID), inv(ID), av(ID) (Skyrim SE)
   il2cpp.py     Unity IL2CPP class/field resolver (external, by name; no injection)
+  unreal.py     Unreal Engine 4.25+/5 object/property resolver (external, by name, via reflection)
   art.py        game art at runtime: Steam cache -> Steam CDN -> %APPDATA% cache
   scanner.py    first/next scan engine
   engine.py     cheat table, freeze + hotkey loop, trainer sessions

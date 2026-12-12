@@ -15,7 +15,7 @@ from .memory import list_processes
 from .scanner import FIRST_SCAN_TYPES, NEXT_SCAN_TYPES
 
 UI_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "ui")
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 
 
 def api(fn):

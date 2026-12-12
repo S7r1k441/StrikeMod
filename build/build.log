@@ -1,35 +1,56 @@
-ok
-Nuitka-Options: Used command line options:
-Nuitka-Options:   ~\Desktop\StrikeMod\build\StrikeMod.py --standalone --assume-yes-for-downloads --remove-output --output-dir=c:\Users\rvall\Desktop\StrikeMod\build\dist --output-filename=StrikeMod.exe --windows-console-mode=disable --windows-icon-from-ico=~\Desktop\StrikeMod\build\strikemod.ico --company-name=StrikeMod --product-name=StrikeMod --file-description=StrikeMod --file-version=0.1.0.0 --product-version=0.1.0.0 --copyright="Copyright (c) 2026 StrikeMod" --include-package=strikemod --include-package-data=webview --include-package-data=pythonnet --include-package-data=clr_loader --include-data-dir=c:\Users\rvall\Desktop\StrikeMod\build\stage\ui=ui --include-data-dir=c:\Users\rvall\Desktop\StrikeMod\build\stage\trainers=trainers --nofollow-import-to=tkinter,unittest,pydoc,test
+﻿ok
+py : Nuitka-Options: Used command line options:
+At line:1 char:302
++ ...  } catch {} } }; py build\build_release.py *> build\build.log; "EXIT  ...
++                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Nuitka-Options:...d line options::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Nuitka-Options:   ~\Desktop\StrikeMod\build\StrikeMod.py --standalone --assume-yes-for-downloads --remove-output 
+--output-dir=~\Desktop\StrikeMod\build\dist --output-filename=StrikeMod.exe --windows-console-mode=disable 
+--windows-icon-from-ico=~\Desktop\StrikeMod\build\strikemod.ico --company-name=StrikeMod --product-name=StrikeMod 
+--file-description=StrikeMod --file-version=0.2.0.0 --product-version=0.2.0.0 --copyright="Copyright (c) 2026 
+StrikeMod" --include-package=strikemod --include-package-data=webview --include-package-data=pythonnet 
+--include-package-data=clr_loader --include-data-dir=C:\Users\rvall\Desktop\StrikeMod\build\stage\ui=ui 
+--include-data-dir=C:\Users\rvall\Desktop\StrikeMod\build\stage\trainers=trainers 
+--nofollow-import-to=tkinter,unittest,pydoc,test
 Nuitka: Starting Python compilation with:
 Nuitka:   Version '4.4.2' on Python 3.12 (flavor 'CPython Official') commercial grade 'not installed'.
-Nuitka-Inclusion:WARNING: Duplicate data file 'webview\js\api.js' from 'package data directory 'js' for 'webview'' is already provided via 'package 'webview' package data' -- ignored.
-Nuitka-Inclusion:WARNING: Duplicate data file 'webview\js\customize.js' from 'package data directory 'js' for 'webview'' is already provided via 'package 'webview' package data' -- ignored.
-Nuitka-Inclusion:WARNING: Duplicate data file 'webview\js\finish.js' from 'package data directory 'js' for 'webview'' is already provided via 'package 'webview' package data' -- ignored.
-Nuitka-Inclusion:WARNING: Duplicate data file 'webview\js\state.js' from 'package data directory 'js' for 'webview'' is already provided via 'package 'webview' package data' -- ignored.
-Nuitka-Inclusion:WARNING: Duplicate data file 'webview\js\lib\dom_json.js' from 'package data directory 'js' for 'webview'' is already provided via 'package 'webview' package data' -- ignored.
-Nuitka-Inclusion:WARNING: Duplicate data file 'webview\js\lib\polyfill.js' from 'package data directory 'js' for 'webview'' is already provided via 'package 'webview' package data' -- ignored.
-Nuitka-Inclusion:WARNING: Duplicate data file 'webview\lib\pywebview-android.jar' from 'package data directory 'lib' for 'webview'' is already provided via 'package 'webview' package data' -- ignored.
+Nuitka-Inclusion:WARNING: Duplicate data file 'webview\js\api.js' from 'package data directory 'js' for 'webview'' is 
+already provided via 'package 'webview' package data' -- ignored.
+Nuitka-Inclusion:WARNING: Duplicate data file 'webview\js\customize.js' from 'package data directory 'js' for 
+'webview'' is already provided via 'package 'webview' package data' -- ignored.
+Nuitka-Inclusion:WARNING: Duplicate data file 'webview\js\finish.js' from 'package data directory 'js' for 'webview'' 
+is already provided via 'package 'webview' package data' -- ignored.
+Nuitka-Inclusion:WARNING: Duplicate data file 'webview\js\state.js' from 'package data directory 'js' for 'webview'' 
+is already provided via 'package 'webview' package data' -- ignored.
+Nuitka-Inclusion:WARNING: Duplicate data file 'webview\js\lib\dom_json.js' from 'package data directory 'js' for 
+'webview'' is already provided via 'package 'webview' package data' -- ignored.
+Nuitka-Inclusion:WARNING: Duplicate data file 'webview\js\lib\polyfill.js' from 'package data directory 'js' for 
+'webview'' is already provided via 'package 'webview' package data' -- ignored.
+Nuitka-Inclusion:WARNING: Duplicate data file 'webview\lib\pywebview-android.jar' from 'package data directory 'lib' 
+for 'webview'' is already provided via 'package 'webview' package data' -- ignored.
 Nuitka-Plugins:dll-files: Found 1 file DLLs from clr_loader.ffi installation.
 Nuitka-Plugins:dll-files: Found 4 files DLLs from webview installation.
-Nuitka: Downloading 'https://dependencywalker.com/depends22_x64.zip'.
-Nuitka: Extracting to 'C:\Users\rvall\AppData\Local\Nuitka\Nuitka\Cache\downloads\depends\x86_64\depends.exe'
 Nuitka: Completed Python level compilation and optimization.
 Nuitka: Generating source code for C backend compiler.
 Nuitka: Running data composer tool for optimal constant value handling.
 Nuitka: Running C compilation via Scons.
 Nuitka-Scons: Backend C compiler: cl (cl 14.5).
-Nuitka-Scons: Backend C linking with 189 files (no progress information available for this stage).
-Nuitka-Scons: Slow C linking detected, used 360s so far, consider using '--lto=no' for faster linking, or '--lto=yes"' to disable this message.
-Nuitka-Scons: Running 'link @C:\\Users\\rvall\\AppData\\Local\\Temp\\tmpqlssbl4y.lnk' took 379.18 seconds
-Nuitka-Scons: Compiled 189 C files using clcache with 0 cache hits and 189 cache misses.
-Nuitka-Postprocessing: Adding 6 icon(s) from icon file 'c:\Users\rvall\Desktop\StrikeMod\build\strikemod.ico'.
-Nuitka-Options: Included data file 'ui\app.js' due to specified data dir 'c:\Users\rvall\Desktop\StrikeMod\build\stage\ui' on command line.
-Nuitka-Options: Included data file 'ui\index.html' due to specified data dir 'c:\Users\rvall\Desktop\StrikeMod\build\stage\ui' on command line.
-Nuitka-Options: Included data file 'ui\style.css' due to specified data dir 'c:\Users\rvall\Desktop\StrikeMod\build\stage\ui' on command line.
-Nuitka-Options: Included data file 'trainers\lost-bitcoin.json' due to specified data dir 'c:\Users\rvall\Desktop\StrikeMod\build\stage\trainers' on command line.
-Nuitka-Options: Included data file 'trainers\raft.json' due to specified data dir 'c:\Users\rvall\Desktop\StrikeMod\build\stage\trainers' on command line.
-Nuitka-Options: Included data file 'trainers\schedule-i.json' due to specified data dir 'c:\Users\rvall\Desktop\StrikeMod\build\stage\trainers' on command line.
+Nuitka-Scons: Backend C linking with 191 files (no progress information available for this stage).
+Nuitka-Scons: Slow C linking detected, used 360s so far, consider using '--lto=no' for faster linking, or '--lto=yes"' 
+to disable this message.
+Nuitka-Scons: Running 'link @C:\\Users\\rvall\\AppData\\Local\\Temp\\tmp8rllo2dz.lnk' took 467.84 seconds
+Nuitka-Scons: Compiled 191 C files using clcache with 181 cache hits and 10 cache misses.
+Nuitka-Postprocessing: Adding 6 icon(s) from icon file 'C:\Users\rvall\Desktop\StrikeMod\build\strikemod.ico'.
+Nuitka-Options: Included data file 'ui\app.js' due to specified data dir 
+'C:\Users\rvall\Desktop\StrikeMod\build\stage\ui' on command line.
+Nuitka-Options: Included data file 'ui\index.html' due to specified data dir 
+'C:\Users\rvall\Desktop\StrikeMod\build\stage\ui' on command line.
+Nuitka-Options: Included data file 'ui\style.css' due to specified data dir 
+'C:\Users\rvall\Desktop\StrikeMod\build\stage\ui' on command line.
+Nuitka-Options: Included 11 data files due to specified data dir 
+'C:\Users\rvall\Desktop\StrikeMod\build\stage\trainers' on command line.
 Nuitka-Options: Included data file 'webview\js\api.js' due to package 'webview' package data.
 Nuitka-Options: Included data file 'webview\js\customize.js' due to package 'webview' package data.
 Nuitka-Options: Included data file 'webview\js\finish.js' due to package 'webview' package data.
@@ -37,11 +58,13 @@ Nuitka-Options: Included data file 'webview\js\state.js' due to package 'webview
 Nuitka-Options: Included data file 'webview\js\lib\dom_json.js' due to package 'webview' package data.
 Nuitka-Options: Included data file 'webview\js\lib\polyfill.js' due to package 'webview' package data.
 Nuitka-Options: Included data file 'webview\lib\pywebview-android.jar' due to package 'webview' package data.
-Nuitka-Options: Included data file 'pythonnet\runtime\Python.Runtime.deps.json' due to package 'pythonnet' package data.
+Nuitka-Options: Included data file 'pythonnet\runtime\Python.Runtime.deps.json' due to package 'pythonnet' package 
+data.
 Nuitka-Options: Included data file 'pythonnet\runtime\Python.Runtime.xml' due to package 'pythonnet' package data.
 Nuitka-Options: Included data file 'clr_loader\ffi\dlls\amd64\ClrLoader.pdb' due to package 'clr_loader' package data.
 Nuitka-Options: Included data file 'clr_loader\ffi\dlls\x86\ClrLoader.pdb' due to package 'clr_loader' package data.
-Nuitka-Plugins:data-files: Included data file 'pythonnet\runtime\Python.Runtime.dll' due to package data for 'pythonnet'.
-Nuitka: Removing build directory 'c:\Users\rvall\Desktop\StrikeMod\build\dist\StrikeMod.build'.
+Nuitka-Plugins:data-files: Included data file 'pythonnet\runtime\Python.Runtime.dll' due to package data for 
+'pythonnet'.
+Nuitka: Removing build directory 'C:\Users\rvall\Desktop\StrikeMod\build\dist\StrikeMod.build'.
 Nuitka: Successfully created '~\Desktop\StrikeMod\build\dist\StrikeMod.dist\StrikeMod.exe'.
-wrote C:\Users\rvall\Desktop\StrikeMod-0.1.0-win64.zip 23.8 MB
+wrote C:\Users\rvall\Desktop\StrikeMod-0.2.0-win64.zip 23.9 MB

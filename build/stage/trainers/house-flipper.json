@@ -1,0 +1,152 @@
+{
+  "id": "house-flipper",
+  "name": "House Flipper",
+  "process": "HouseFlipper.exe",
+  "tier": "free",
+  "author": "StrikeMod",
+  "accent": "#e0a526",
+  "description": "Money, perk points, max perks, move speed, jump height and low gravity.",
+  "notes": "Load a save first (office or a house). Values are found by class and field name (Unity Mono). This build obfuscates some names, so a big game update can break the trainer until it is updated.",
+  "steam_appid": 613100,
+  "cheats": [
+    {
+      "id": "money",
+      "name": "Set Money",
+      "category": "Money",
+      "type": "number",
+      "freezable": true,
+      "hotkey": "F1",
+      "address": "mono:Code.GameManagers.GameManager.\u0669\u0689\u0637\u0686\u0668\u0677>player>progress>moneyProgress>_money",
+      "value_type": "double",
+      "default": 10000000,
+      "description": "Type an amount and press Apply. The lock keeps it there while you shop"
+    },
+    {
+      "id": "perkpoints",
+      "name": "Unlimited Perk Points",
+      "category": "Skills",
+      "type": "toggle",
+      "hotkey": "F2",
+      "address": "mono:Code.GameManagers.GameManager.\u0669\u0689\u0637\u0686\u0668\u0677>player>progress>skills>skillCategories[*]>numberOfPerksAvailable",
+      "value_type": "4 bytes",
+      "value": 9,
+      "restore": false,
+      "description": "Every skill always has perk points to spend in the tablet's Skills app"
+    },
+    {
+      "id": "maxperks",
+      "name": "Max All Perks",
+      "category": "Skills",
+      "type": "toggle",
+      "tier": "pro",
+      "address": [
+        "mono:Code.GameManagers.GameManager.\u0669\u0689\u0637\u0686\u0668\u0677>player>progress>skills>cleaning>eyeOfTheMotherInLaw",
+        "mono:Code.GameManagers.GameManager.\u0669\u0689\u0637\u0686\u0668\u0677>player>progress>skills>cleaning>fastHands",
+        "mono:Code.GameManagers.GameManager.\u0669\u0689\u0637\u0686\u0668\u0677>player>progress>skills>cleaning>longDistance",
+        "mono:Code.GameManagers.GameManager.\u0669\u0689\u0637\u0686\u0668\u0677>player>progress>skills>demolition>tempo",
+        "mono:Code.GameManagers.GameManager.\u0669\u0689\u0637\u0686\u0668\u0677>player>progress>skills>demolition>muscle",
+        "mono:Code.GameManagers.GameManager.\u0669\u0689\u0637\u0686\u0668\u0677>player>progress>skills>demolition>biggerHammer",
+        "mono:Code.GameManagers.GameManager.\u0669\u0689\u0637\u0686\u0668\u0677>player>progress>skills>painting>paintingBase",
+        "mono:Code.GameManagers.GameManager.\u0669\u0689\u0637\u0686\u0668\u0677>player>progress>skills>painting>fastHands",
+        "mono:Code.GameManagers.GameManager.\u0669\u0689\u0637\u0686\u0668\u0677>player>progress>skills>painting>paintMore",
+        "mono:Code.GameManagers.GameManager.\u0669\u0689\u0637\u0686\u0668\u0677>player>progress>skills>building>bricklayer",
+        "mono:Code.GameManagers.GameManager.\u0669\u0689\u0637\u0686\u0668\u0677>player>progress>skills>building>mason",
+        "mono:Code.GameManagers.GameManager.\u0669\u0689\u0637\u0686\u0668\u0677>player>progress>skills>building>fixer",
+        "mono:Code.GameManagers.GameManager.\u0669\u0689\u0637\u0686\u0668\u0677>player>progress>skills>design>designer",
+        "mono:Code.GameManagers.GameManager.\u0669\u0689\u0637\u0686\u0668\u0677>player>progress>skills>design>strongMan",
+        "mono:Code.GameManagers.GameManager.\u0669\u0689\u0637\u0686\u0668\u0677>player>progress>skills>design>shop",
+        "mono:Code.GameManagers.GameManager.\u0669\u0689\u0637\u0686\u0668\u0677>player>progress>skills>negotiation>negotiatePrice",
+        "mono:Code.GameManagers.GameManager.\u0669\u0689\u0637\u0686\u0668\u0677>player>progress>skills>negotiation>fasterOrder",
+        "mono:Code.GameManagers.GameManager.\u0669\u0689\u0637\u0686\u0668\u0677>player>progress>skills>negotiation>higherPayment",
+        "mono:Code.GameManagers.GameManager.\u0669\u0689\u0637\u0686\u0668\u0677>player>progress>skills>handyman>fitter",
+        "mono:Code.GameManagers.GameManager.\u0669\u0689\u0637\u0686\u0668\u0677>player>progress>skills>handyman>plasterer",
+        "mono:Code.GameManagers.GameManager.\u0669\u0689\u0637\u0686\u0668\u0677>player>progress>skills>handyman>tiler",
+        "mono:Code.GameManagers.GameManager.\u0669\u0689\u0637\u0686\u0668\u0677>player>progress>skills>gardener>quick",
+        "mono:Code.GameManagers.GameManager.\u0669\u0689\u0637\u0686\u0668\u0677>player>progress>skills>gardener>equipped",
+        "mono:Code.GameManagers.GameManager.\u0669\u0689\u0637\u0686\u0668\u0677>player>progress>skills>gardener>sense",
+        "mono:Code.GameManagers.GameManager.\u0669\u0689\u0637\u0686\u0668\u0677>player>progress>skills>farmer>deligentFarmer",
+        "mono:Code.GameManagers.GameManager.\u0669\u0689\u0637\u0686\u0668\u0677>player>progress>skills>farmer>animalWhisperer",
+        "mono:Code.GameManagers.GameManager.\u0669\u0689\u0637\u0686\u0668\u0677>player>progress>skills>farmer>highTechFarmer",
+        "mono:Code.GameManagers.GameManager.\u0669\u0689\u0637\u0686\u0668\u0677>player>progress>skills>architect>fastestBricklayer",
+        "mono:Code.GameManagers.GameManager.\u0669\u0689\u0637\u0686\u0668\u0677>player>progress>skills>architect>scroogeMcBrick",
+        "mono:Code.GameManagers.GameManager.\u0669\u0689\u0637\u0686\u0668\u0677>player>progress>skills>architect>miracleWorker",
+        "mono:Code.GameManagers.GameManager.\u0669\u0689\u0637\u0686\u0668\u0677>player>progress>skills>restaurateur>masterChef",
+        "mono:Code.GameManagers.GameManager.\u0669\u0689\u0637\u0686\u0668\u0677>player>progress>skills>restaurateur>landlord",
+        "mono:Code.GameManagers.GameManager.\u0669\u0689\u0637\u0686\u0668\u0677>player>progress>skills>restaurateur>restaurantPrecision"
+      ],
+      "value_type": "4 bytes",
+      "value": 3,
+      "restore": false,
+      "description": "Every perk of every skill at its top level. Kept in your save"
+    },
+    {
+      "id": "walk",
+      "name": "Move Speed",
+      "category": "Player",
+      "type": "slider",
+      "hotkey": "F3",
+      "min": 1,
+      "max": 5,
+      "step": 0.25,
+      "default": 2,
+      "writes": [
+        {
+          "address": "mono:Code.GameManagers.GameManager.\u0669\u0689\u0637\u0686\u0668\u0677>player>fpsController>m_WalkSpeed",
+          "value_type": "float",
+          "multiply": "slider"
+        },
+        {
+          "address": "mono:Code.GameManagers.GameManager.\u0669\u0689\u0637\u0686\u0668\u0677>player>fpsController>m_RunSpeed",
+          "value_type": "float",
+          "multiply": "slider"
+        }
+      ],
+      "description": "Walking and running speed, times the slider"
+    },
+    {
+      "id": "jump",
+      "name": "Jump Height",
+      "category": "Player",
+      "type": "slider",
+      "min": 1,
+      "max": 5,
+      "step": 0.25,
+      "default": 2,
+      "writes": [
+        {
+          "address": "mono:Code.GameManagers.GameManager.\u0669\u0689\u0637\u0686\u0668\u0677>player>fpsController>m_JumpSpeed",
+          "value_type": "float",
+          "multiply": "slider"
+        }
+      ]
+    },
+    {
+      "id": "gravity",
+      "name": "Low Gravity",
+      "category": "Player",
+      "type": "slider",
+      "min": 0.1,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.4,
+      "writes": [
+        {
+          "address": "mono:Code.GameManagers.GameManager.\u0669\u0689\u0637\u0686\u0668\u0677>player>fpsController>m_GravityMultiplier",
+          "value_type": "float",
+          "multiply": "slider"
+        }
+      ],
+      "description": "Fall slower and float further after a jump"
+    },
+    {
+      "id": "fuel",
+      "name": "Infinite Flamethrower Fuel",
+      "category": "Tools",
+      "type": "toggle",
+      "address": "mono:Code.GameManagers.GameManager.\u0669\u0689\u0637\u0686\u0668\u0677>player>progress>flamethrowerFuelLvl",
+      "value_type": "float",
+      "value": 1,
+      "restore": false
+    }
+  ]
+}

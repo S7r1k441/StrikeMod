@@ -1,0 +1,190 @@
+{
+  "id": "how-to-fish",
+  "name": "How to Fish",
+  "process": "How to Fish.exe",
+  "tier": "free",
+  "author": "StrikeMod",
+  "accent": "#2e8bc0",
+  "description": "Money, god mode, survival, movement and fishing cheats.",
+  "notes": "Load into a world as host or solo. Fishing cheats apply to the rod in your hands. Values are found by class and field name (Unity Mono), so they survive most updates.",
+  "steam_appid": 4001890,
+  "cheats": [
+    {
+      "id": "money",
+      "name": "Set Money",
+      "category": "Money",
+      "type": "number",
+      "value_type": "4 bytes",
+      "default": 10000,
+      "hotkey": "F1",
+      "address": [
+        "mono:MoneyManager.Instance>_money>_value",
+        "mono:MoneyManager.Money"
+      ],
+      "description": "Host/solo only. The counter on screen updates the next time your money changes"
+    },
+    {
+      "id": "euro",
+      "name": "Set Euros",
+      "category": "Money",
+      "type": "number",
+      "value_type": "4 bytes",
+      "default": 1000,
+      "address": [
+        "mono:MoneyManager.Instance>_euro>_value",
+        "mono:MoneyManager.Euro"
+      ],
+      "description": "Host/solo only. The counter on screen updates the next time it changes"
+    },
+    {
+      "id": "god",
+      "name": "God Mode",
+      "category": "Survival",
+      "type": "toggle",
+      "address": "mono:PlayerManager.InGodMode",
+      "value_type": "byte",
+      "value": 1,
+      "hotkey": "F2",
+      "description": "The game's own god mode: no damage"
+    },
+    {
+      "id": "hunger",
+      "name": "No Hunger",
+      "category": "Survival",
+      "type": "toggle",
+      "address": "mono:Player.LocalPlayer>_playerVitals>_syncedFullness>_value",
+      "value_path": "mono:Player.LocalPlayer>_playerVitals>_startFullness",
+      "value_type": "4 bytes",
+      "restore": false,
+      "hotkey": "F3"
+    },
+    {
+      "id": "status",
+      "name": "No Poison or Burning",
+      "category": "Survival",
+      "type": "toggle",
+      "address": [
+        "mono:Player.LocalPlayer>_playerVitals>_syncedPoison>_value",
+        "mono:Player.LocalPlayer>_playerVitals>_syncedFire>_value"
+      ],
+      "value_type": "4 bytes",
+      "value": 0,
+      "restore": false
+    },
+    {
+      "id": "drown",
+      "name": "No Drowning Damage",
+      "category": "Survival",
+      "type": "toggle",
+      "address": "mono:Player.LocalPlayer>_movement>_damageFromWater",
+      "value_type": "4 bytes",
+      "value": 0
+    },
+    {
+      "id": "swimjumps",
+      "name": "Infinite Swim Jumps",
+      "category": "Movement",
+      "type": "toggle",
+      "address": "mono:Player.LocalPlayer>_movement>_swimJumpAmountAllowed",
+      "value_type": "4 bytes",
+      "value": 999
+    },
+    {
+      "id": "walk",
+      "name": "Walk Speed",
+      "category": "Movement",
+      "type": "slider",
+      "address": "mono:Player.LocalPlayer>_movement>_walkSpeed",
+      "value_type": "float",
+      "min": 2,
+      "max": 25,
+      "step": 0.5,
+      "default": 5
+    },
+    {
+      "id": "sprint",
+      "name": "Sprint Speed",
+      "category": "Movement",
+      "type": "slider",
+      "address": "mono:Player.LocalPlayer>_movement>_sprintSpeed",
+      "value_type": "float",
+      "min": 4,
+      "max": 40,
+      "step": 0.5,
+      "default": 7.5
+    },
+    {
+      "id": "jump",
+      "name": "Jump Force",
+      "category": "Movement",
+      "type": "slider",
+      "address": "mono:Player.LocalPlayer>_movement>_jumpForce",
+      "value_type": "float",
+      "min": 5,
+      "max": 40,
+      "step": 0.5,
+      "default": 9
+    },
+    {
+      "id": "bite",
+      "name": "Instant Bite",
+      "category": "Fishing",
+      "type": "toggle",
+      "hotkey": "F4",
+      "description": "Fish bite as soon as the bait touches the water (no waiting for it to sink)",
+      "writes": [
+        {
+          "address": "mono:CreatureManager.Instance>_minBaitLevel",
+          "value_type": "float",
+          "value": 100
+        },
+        {
+          "address": "mono:Player.LocalPlayer>_holding>_heldItem>_fishingRod>_bait>RandomizedCatchTime",
+          "value_type": "float",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "keepbait",
+      "name": "Never Lose Bait",
+      "category": "Fishing",
+      "type": "toggle",
+      "address": "mono:Player.LocalPlayer>_holding>_heldItem>_fishingRod>_bait>Info>_lostOnBaitChance",
+      "value_type": "float",
+      "value": 0,
+      "follow": true,
+      "description": "Normally there's a chance to lose it with each catch",
+      "tier": "pro"
+    },
+    {
+      "id": "reel",
+      "name": "Reel Speed",
+      "category": "Fishing",
+      "type": "slider",
+      "address": "mono:Player.LocalPlayer>_holding>_heldItem>_fishingRod>_holdReelSpeed",
+      "value_type": "float",
+      "min": 10,
+      "max": 400,
+      "step": 10,
+      "default": 40,
+      "follow": true,
+      "hotkey": "F5"
+    },
+    {
+      "id": "line",
+      "name": "Max Line Length",
+      "category": "Fishing",
+      "type": "slider",
+      "address": "mono:Player.LocalPlayer>_holding>_heldItem>_fishingRod>_maxLineLength",
+      "value_type": "float",
+      "min": 5,
+      "max": 150,
+      "step": 5,
+      "default": 10,
+      "follow": true,
+      "description": "Cast further out",
+      "tier": "pro"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "dead-space-2",
+  "name": "Dead Space 2",
+  "process": "deadspace2.exe",
+  "tier": "free",
+  "author": "StrikeMod",
+  "accent": "#c8352b",
+  "description": "Infinite health, ammo and credits.",
+  "notes": "Load a save first. Steam version (32-bit). Values are found through pointer paths from the game's exe, so they follow Isaac after deaths and reloads.",
+  "steam_appid": 47780,
+  "cheats": [
+    {
+      "id": "health",
+      "name": "Infinite Health",
+      "category": "Player",
+      "type": "toggle",
+      "hotkey": "F1",
+      "address": "[[[deadspace2.exe+1C2131C]+10]+98]+1510",
+      "value_path": "[[[deadspace2.exe+1C2131C]+10]+98]+150C",
+      "value_type": "float",
+      "restore": false,
+      "description": "Health is refilled to the max every moment"
+    },
+    {
+      "id": "ammo",
+      "name": "Infinite Ammo",
+      "category": "Weapons",
+      "type": "toggle",
+      "hotkey": "F3",
+      "address": [
+        "[[[[deadspace2.exe+1C2131C]+10]+98]+7A4]+38C"
+      ],
+      "never_decrease": true,
+      "value_type": "4 bytes",
+      "description": "The clip of the weapon in your hands never goes down. Reloading still fills it, and every weapon keeps its own count"
+    },
+    {
+      "id": "credits",
+      "name": "Set Credits",
+      "category": "Money",
+      "type": "number",
+      "freezable": true,
+      "hotkey": "F2",
+      "address": "[[[deadspace2.exe+1C2131C]+10]+98]+6B0",
+      "value_type": "4 bytes",
+      "default": 500000,
+      "description": "Type an amount and press Apply. The lock keeps it there while you shop"
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "id": "satisfactory",
+  "name": "Satisfactory",
+  "process": "FactoryGameSteam-Win64-Shipping.exe",
+  "tier": "free",
+  "author": "StrikeMod",
+  "accent": "#f2a33a",
+  "description": "No build cost, no power or fuel, turbo modes, infinite health, movement and coupons.",
+  "notes": "Single player or as the host. Load a save first. Values are found by Unreal object and property name, so they survive most game updates. The building cheats use the game's own creative flags, the same ones Advanced Game Settings switches.",
+  "steam_appid": 526870,
+  "cheats": [
+    {
+      "id": "health",
+      "name": "Infinite Health",
+      "category": "Player",
+      "type": "toggle",
+      "hotkey": "F1",
+      "address": "ue:GEngine>GameInstance>LocalPlayers[0]>PlayerController>AcknowledgedPawn>mHealthComponent>mCurrentHealth",
+      "value_path": "ue:GEngine>GameInstance>LocalPlayers[0]>PlayerController>AcknowledgedPawn>mHealthComponent>mMaxHealth",
+      "value_type": "float",
+      "restore": false,
+      "description": "Health is refilled to the max every moment"
+    },
+    {
+      "id": "radiation",
+      "name": "Radiation Immunity",
+      "category": "Player",
+      "type": "toggle",
+      "address": "ue:GEngine>GameInstance>LocalPlayers[0]>PlayerController>AcknowledgedPawn>mRadiationImmunity",
+      "value_type": "float",
+      "value": 1,
+      "description": "Like wearing the Hazmat Suit"
+    },
+    {
+      "id": "speed",
+      "name": "Move Speed",
+      "category": "Player",
+      "type": "slider",
+      "hotkey": "F3",
+      "min": 1,
+      "max": 5,
+      "step": 0.25,
+      "default": 2,
+      "writes": [
+        {
+          "address": "ue:GEngine>GameInstance>LocalPlayers[0]>PlayerController>AcknowledgedPawn>CharacterMovement>MaxWalkSpeed",
+          "value_type": "float",
+          "multiply": "slider"
+        },
+        {
+          "address": "ue:GEngine>GameInstance>LocalPlayers[0]>PlayerController>AcknowledgedPawn>CharacterMovement>mMaxSprintSpeed",
+          "value_type": "float",
+          "multiply": "slider"
+        }
+      ],
+      "description": "Walking and sprinting speed, times the slider"
+    },
+    {
+      "id": "jump",
+      "name": "Jump Height",
+      "category": "Player",
+      "type": "slider",
+      "min": 1,
+      "max": 5,
+      "step": 0.25,
+      "default": 2,
+      "writes": [
+        {
+          "address": "ue:GEngine>GameInstance>LocalPlayers[0]>PlayerController>AcknowledgedPawn>CharacterMovement>JumpZVelocity",
+          "value_type": "float",
+          "multiply": "slider"
+        }
+      ]
+    },
+    {
+      "id": "gravity",
+      "name": "Low Gravity",
+      "category": "Player",
+      "type": "slider",
+      "min": 0.1,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.4,
+      "writes": [
+        {
+          "address": "ue:GEngine>GameInstance>LocalPlayers[0]>PlayerController>AcknowledgedPawn>CharacterMovement>GravityScale",
+          "value_type": "float",
+          "multiply": "slider"
+        }
+      ],
+      "description": "Fall slower and float further after a jump"
+    },
+    {
+      "id": "nocost",
+      "name": "No Build Cost",
+      "category": "Building",
+      "type": "toggle",
+      "address": "ue:GEngine>GameInstance>LocalPlayers[0]>PlayerController>AcknowledgedPawn>Outer>Outer>GameState>mCheatNoCost",
+      "value_type": "byte",
+      "value": 1,
+      "description": "The game's own creative setting: build and craft without materials",
+      "hotkey": "F2",
+      "tier": "pro"
+    },
+    {
+      "id": "nopower",
+      "name": "No Power Needed",
+      "category": "Building",
+      "type": "toggle",
+      "address": "ue:GEngine>GameInstance>LocalPlayers[0]>PlayerController>AcknowledgedPawn>Outer>Outer>GameState>mCheatNoPower",
+      "value_type": "byte",
+      "value": 1,
+      "description": "Machines run without power"
+    },
+    {
+      "id": "nofuel",
+      "name": "No Fuel Needed",
+      "category": "Building",
+      "type": "toggle",
+      "address": "ue:GEngine>GameInstance>LocalPlayers[0]>PlayerController>AcknowledgedPawn>Outer>Outer>GameState>mCheatNoFuel",
+      "value_type": "byte",
+      "value": 1,
+      "description": "Generators and vehicles run without fuel"
+    },
+    {
+      "id": "turboprod",
+      "name": "Turbo Production",
+      "category": "Building",
+      "type": "toggle",
+      "address": "ue:GEngine>GameInstance>LocalPlayers[0]>PlayerController>AcknowledgedPawn>Outer>Outer>GameState>mCheatTurboProductionMode",
+      "value_type": "byte",
+      "value": 1,
+      "description": "Machines produce much faster"
+    },
+    {
+      "id": "turbobuild",
+      "name": "Turbo Build",
+      "category": "Building",
+      "type": "toggle",
+      "address": "ue:GEngine>GameInstance>LocalPlayers[0]>PlayerController>AcknowledgedPawn>Outer>Outer>GameState>mCheatTurboBuildMode",
+      "value_type": "byte",
+      "value": 1,
+      "description": "Build without the build delay",
+      "tier": "pro"
+    },
+    {
+      "id": "coupons",
+      "name": "Set Coupons",
+      "category": "Resources",
+      "type": "number",
+      "address": "ue:GEngine>GameInstance>LocalPlayers[0]>PlayerController>AcknowledgedPawn>Outer>Outer>GameState>mResourceSinkSubsystem>mNumResourceSinkCoupons",
+      "value_type": "4 bytes",
+      "default": 1000,
+      "description": "AWESOME Sink coupons to spend in the AWESOME Shop"
+    }
+  ]
+}

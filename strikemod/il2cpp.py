@@ -6,6 +6,9 @@ Address syntax (anywhere an address is accepted):
     il2cpp:@ScheduleOne.Money.MoneyManager>onlineBalance
         @Class = the live instance of that class (found once by scanning memory, cached,
         re-found if it dies). Handy for singletons whose static lives on a generic base.
+    il2cpp:Game.Core.Services.Map{EconomyService}>_dollars
+        dict{Class} = the value in a Dictionary whose object is of that class (short or full
+        name). For service locators that keep every manager in one static dictionary.
   In field names, <Name>k__BackingField can be written as Name (auto-property shorthand).
 
 Why names instead of offsets: games like this patch often; offsets move, names rarely do.
@@ -227,7 +230,8 @@ class Il2Cpp:
             addr = self._static_base(owner) + off if static else obj + off
             rest = rest[1:]
         else:
-            cls, _, fname = head.rpartition(".")
+            hm = re.fullmatch(r"(.+?)\{(.+)\}", head)  # Class.staticDict{ValueClass}
+            cls, _, fname = (hm.group(1) if hm else head).rpartition(".")
             if not cls:
                 raise Il2CppError("path must start with Class.staticField or @Class")
             k = self.find_class(cls)
@@ -235,18 +239,50 @@ class Il2Cpp:
             if not static:
                 raise Il2CppError(f"{head} is not static")
             addr = self._static_base(owner) + off
+            if hm:
+                addr = self._dict_value(addr, hm.group(2))
             rest = parts[1:]
         for name in rest:
             obj = self._u64(addr)
             if not obj:
                 raise Il2CppError(f"null before '{name}' (not loaded in yet?)")
             m = re.fullmatch(r"(.+?)\[(.+)\]", name)  # list[3] or list[indexField]
-            fname = m.group(1) if m else name
+            dm = None if m else re.fullmatch(r"(.+?)\{(.+)\}", name)  # dict{ValueClass}
+            fname = m.group(1) if m else dm.group(1) if dm else name
             off, static, owner = self.field(self.class_of(obj), fname)
             addr = self._static_base(owner) + off if static else obj + off
             if m:
                 addr = self._element(obj, addr, m.group(2))
+            elif dm:
+                addr = self._dict_value(addr, dm.group(2))
         return addr
+
+    def _dict_value(self, field_addr: int, cls: str) -> int:
+        """Address of the value slot in the Dictionary<K, V> stored at field_addr whose object
+        is of class `cls` (short or Namespace.Class). Reference keys and values only:
+        entries are {int hash, int next, K key, V value}, 0x18 bytes, data at +0x20."""
+        d = self._u64(field_addr)
+        if not d:
+            raise Il2CppError("null dictionary")
+        dk = self.class_of(d)
+        entries = self._u64(d + self.field(dk, "_entries")[0])
+        count = struct.unpack("<i", self.p.read(d + self.field(dk, "_count")[0], 4))[0]
+        if not entries or not 0 <= count <= 1 << 16:
+            raise Il2CppError("dictionary not ready")
+        raw = self.p.read(entries + 0x20, 0x18 * count) or b""
+        for i in range(len(raw) // 0x18):
+            h, val = struct.unpack_from("<i", raw, i * 0x18)[0], struct.unpack_from("<Q", raw, i * 0x18 + 0x10)[0]
+            if h < 0 or not val:  # free slot
+                continue
+            try:
+                k = self.class_of(val)
+            except Il2CppError:
+                continue
+            ns = self._cstr(self._u64(k + C_NS)) or ""
+            name = self.class_name(k)
+            if cls in (name, f"{ns}.{name}"):
+                return entries + 0x20 + i * 0x18 + 0x10
+        raise Il2CppError(f"no {cls} in dictionary (not loaded in yet?)")
 
     def _element(self, owner_obj: int, field_addr: int, index: str) -> int:
         """Address of element [index] of the List<T> or array stored at field_addr."""

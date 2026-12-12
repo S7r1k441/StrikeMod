@@ -1,0 +1,212 @@
+{
+  "id": "shred-a-billion",
+  "name": "SHRED A BILLION",
+  "process": "ShredABillion.exe",
+  "tier": "free",
+  "author": "StrikeMod",
+  "accent": "#3fae5a",
+  "description": "Money, income, levelling, movement and the game's own dev cheats.",
+  "notes": "Load into your vault first (solo). Values are found by name (Unity IL2CPP) through the game's service registry, so they survive most updates. The goal of a run is a billion dollars, so setting money that high may jump you to the finale.",
+  "steam_appid": 5472080,
+  "cheats": [
+    {
+      "id": "money",
+      "name": "Set Money",
+      "category": "Money",
+      "type": "number",
+      "address": "il2cpp:Game.Core.Services.Map{EconomyService}>_dollars",
+      "value_type": "double",
+      "default": 1000000,
+      "description": "Spendable cash",
+      "hotkey": "F1"
+    },
+    {
+      "id": "moneylock",
+      "name": "Money Never Goes Down",
+      "category": "Money",
+      "type": "toggle",
+      "address": [
+        "il2cpp:Game.Core.Services.Map{EconomyService}>_dollars"
+      ],
+      "value_type": "double",
+      "never_decrease": true,
+      "description": "Buying upgrades is free; earning still adds",
+      "hotkey": "F2",
+      "tier": "pro"
+    },
+    {
+      "id": "income",
+      "name": "Income Multiplier",
+      "category": "Money",
+      "type": "slider",
+      "address": "il2cpp:Game.Core.BalanceConfig._instance>incomeMultiplier",
+      "value_type": "float",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "default": 1,
+      "description": "Multiplies what shredded bills pay"
+    },
+    {
+      "id": "cost",
+      "name": "Upgrade Cost Multiplier",
+      "category": "Money",
+      "type": "slider",
+      "address": "il2cpp:Game.Core.BalanceConfig._instance>costMultiplier",
+      "value_type": "float",
+      "min": 0.05,
+      "max": 1.5,
+      "step": 0.05,
+      "default": 1.5,
+      "description": "Lower = cheaper upgrades (1.5 is the game's own value)",
+      "tier": "pro"
+    },
+    {
+      "id": "goldbars",
+      "name": "Set Gold Bars",
+      "category": "Money",
+      "type": "number",
+      "address": "il2cpp:Game.Core.Services.Map{PrestigeService}>_goldBars",
+      "value_type": "double",
+      "default": 100,
+      "description": "Prestige currency"
+    },
+    {
+      "id": "xp",
+      "name": "XP Multiplier",
+      "category": "Progress",
+      "type": "slider",
+      "address": "il2cpp:Game.Core.BalanceConfig._instance>xpMultiplier",
+      "value_type": "float",
+      "min": 1.5,
+      "max": 100,
+      "step": 0.5,
+      "default": 1.5
+    },
+    {
+      "id": "level",
+      "name": "Set Level",
+      "category": "Progress",
+      "type": "number",
+      "address": "il2cpp:Game.Core.Services.Map{LevelService}>_level",
+      "value_type": "4 bytes",
+      "default": 10,
+      "tier": "pro"
+    },
+    {
+      "id": "speed",
+      "name": "Move Speed",
+      "category": "Player",
+      "type": "slider",
+      "address": "il2cpp:Game.Core.Services.Map{PlayerController}>moveSpeed",
+      "value_type": "float",
+      "min": 2,
+      "max": 30,
+      "step": 0.5,
+      "default": 5
+    },
+    {
+      "id": "sprint",
+      "name": "Sprint Multiplier",
+      "category": "Player",
+      "type": "slider",
+      "address": "il2cpp:Game.Core.Services.Map{PlayerController}>sprintMultiplier",
+      "value_type": "float",
+      "min": 1,
+      "max": 5,
+      "step": 0.1,
+      "default": 1.6
+    },
+    {
+      "id": "jump",
+      "name": "Jump Height",
+      "category": "Player",
+      "type": "slider",
+      "address": "il2cpp:Game.Core.Services.Map{PlayerController}>jumpHeight",
+      "value_type": "float",
+      "min": 0.5,
+      "max": 15,
+      "step": 0.1,
+      "default": 1.2
+    },
+    {
+      "id": "fuel",
+      "name": "Infinite Jetpack Fuel",
+      "category": "Player",
+      "type": "toggle",
+      "address": "il2cpp:Game.Core.Services.Map{PlayerController}>jetFuel",
+      "value_path": "il2cpp:Game.Core.Services.Map{PlayerController}>jetFuel+4",
+      "value_type": "float",
+      "restore": false,
+      "description": "Once you own the jetpack",
+      "hotkey": "F3"
+    },
+    {
+      "id": "fly",
+      "name": "Fly",
+      "category": "Player",
+      "type": "toggle",
+      "address": "il2cpp:Game.Core.Services.Map{PlayerController}>flying",
+      "value_type": "byte",
+      "value": 1,
+      "description": "The game's own dev fly mode",
+      "hotkey": "F4"
+    },
+    {
+      "id": "noclip",
+      "name": "Noclip",
+      "category": "Player",
+      "type": "toggle",
+      "address": "il2cpp:Game.Core.Services.Map{PlayerController}>noclip",
+      "value_type": "byte",
+      "value": 1,
+      "description": "The game's own dev noclip: walk through walls and money",
+      "hotkey": "F5",
+      "tier": "pro"
+    },
+    {
+      "id": "supervacuum",
+      "name": "Super Vacuum",
+      "category": "Tools",
+      "type": "slider",
+      "writes": [
+        {
+          "address": "il2cpp:Game.Core.Services.Map{ToolService}>Stats>vacuumRate",
+          "value_type": "double",
+          "multiply": "slider"
+        },
+        {
+          "address": "il2cpp:Game.Core.Services.Map{ToolService}>Stats>vacuumRange",
+          "value_type": "float",
+          "multiply": 2.5
+        },
+        {
+          "address": "il2cpp:Game.Core.Services.Map{ToolService}>Stats>vacuumAngle",
+          "value_type": "float",
+          "multiply": 1.6
+        },
+        {
+          "address": "il2cpp:Game.Core.Services.Map{ToolService}>Stats>vacuumSpinUp",
+          "value_type": "float",
+          "multiply": 0.5
+        }
+      ],
+      "description": "Suction multiplier on top of your upgrades (plus 2.5x range, wider cone, faster spin-up). Very high values can stutter",
+      "hotkey": "F6",
+      "min": 2,
+      "max": 100,
+      "step": 1,
+      "default": 50
+    },
+    {
+      "id": "superbucket",
+      "name": "Super Bucket",
+      "category": "Tools",
+      "type": "toggle",
+      "address": "il2cpp:Game.Core.DevCheatFlags.SuperBucket",
+      "value_type": "byte",
+      "value": 1,
+      "description": "The game's own dev cheat for the bucket tool"
+    }
+  ]
+}

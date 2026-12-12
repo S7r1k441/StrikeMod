@@ -3,13 +3,15 @@ from __future__ import annotations
 
 import itertools
 import json
+import re
 import os
 import threading
 import time
 
 from .catalog import LocalCatalog, slugify
 from .licensing import APP_DIR, LicenseManager
-from .memory import Process, find_process, hotkey_down, is_admin, pack_value, VALUE_TYPES
+from .memory import (Process, find_process, hotkey_down, is_admin, pack_value, unpack_value,
+                     VALUE_TYPES)
 from .scanner import Scanner, _fmt
 
 TABLES_DIR = os.path.join(APP_DIR, "tables")
@@ -291,6 +293,112 @@ class Engine:
             raise RuntimeError(f"{c['name']}: address can't be resolved yet (load into the game)")
         return addr
 
+    @staticmethod
+    def _is_multi(c: dict) -> bool:
+        """Writes several addresses: a `list[*]` path (e.g. all inventory stacks) or a list
+        of addresses (e.g. every skill's XP)."""
+        return isinstance(c.get("address"), list) or "[*]" in str(c.get("address", ""))
+
+    def _resolve_many(self, expr) -> list[int]:
+        """Addresses for an address/value_path that may be a list and/or contain [*].
+        A list keeps one slot per entry (None if it doesn't resolve) so pairs stay aligned."""
+        if isinstance(expr, list):
+            out = []
+            for e in expr:
+                try:
+                    out.append(self.proc.resolve(e))
+                except ValueError:
+                    out.append(None)
+            return out
+        return self.proc.resolve_all(expr)
+
+    def _write_multi(self, c: dict, st: dict):
+        """One tick of a list[*] cheat. A list[*] value_path is matched element by element."""
+        vt = c.get("value_type", "4 bytes")
+        addrs = self._resolve_many(c["address"])
+        if c.get("never_decrease"):  # e.g. stacks: using items is undone, picking up still adds
+            seen = st.setdefault("seen", {})
+            for a in addrs:
+                cur = self.proc.read_value(a, vt) if a is not None else None
+                if cur is None:
+                    continue
+                if cur < seen.get(a, cur):
+                    self.proc.write(a, pack_value(vt, seen[a]))
+                else:
+                    seen[a] = cur
+            return
+        if c.get("value_path"):
+            srcs = self._resolve_many(c["value_path"])
+            if len(srcs) == 1 and not isinstance(c["value_path"], list)                     and "[*]" not in c["value_path"]:
+                srcs = srcs * len(addrs)
+            if len(srcs) != len(addrs):  # list changed between the two reads: next tick
+                return
+            svt = c.get("value_path_type", vt)
+            for a, src in zip(addrs, srcs):
+                v = self.proc.read_value(src, svt) if a is not None and src is not None else None
+                if v is not None:
+                    self.proc.write(a, pack_value(vt, v))
+            return
+        v = self._cheat_value(c, st)
+        if v is not None:
+            for a in addrs:
+                if a is not None:
+                    self.proc.write(a, pack_value(vt, v))
+
+    def _apply_writes(self, c: dict, st: dict, on: bool):
+        """`writes` cheats set several fields at once, each with its own address, type and
+        value (e.g. a super vacuum: rate, range and angle). Originals are put back on off.
+        With "type": "slider", an entry's "multiply": "slider" uses the slider's value."""
+        st["wbase_final"] = {} if on else dict(st.get("wbase", {}))
+        st.pop("wbase", None)
+        st.pop("wlast", None)
+        if on:
+            st["orig_writes"] = {}
+        for i, w in enumerate(c["writes"]):
+            try:
+                a = self.proc.resolve(w["address"])
+            except ValueError:
+                a = None
+            if a is None:
+                continue
+            vt = w.get("value_type", "float")
+            if on:
+                st["orig_writes"][i] = self.proc.read_value(a, vt)
+            else:  # put back the game's value (the latest base for multiplied fields)
+                orig = st.get("wbase_final", {}).get(i, st.get("orig_writes", {}).get(i))
+                if orig is not None:
+                    self.proc.write_value(a, vt, orig)
+
+    def _write_fields(self, c: dict, st: dict):
+        """One tick of a `writes` cheat. An entry has a fixed "value", or "multiply": a factor
+        on the game's own value. If the game recomputes the field (an upgrade), the new
+        value becomes the base, so the boost follows your progress."""
+        base, last = st.setdefault("wbase", {}), st.setdefault("wlast", {})
+        for i, w in enumerate(c["writes"]):
+            try:
+                a = self.proc.resolve(w["address"])
+            except ValueError:
+                a = None
+            if a is None:
+                continue
+            vt = w.get("value_type", "float")
+            if "multiply" in w:
+                cur = self.proc.read_value(a, vt)
+                if cur is None:
+                    continue
+                if i not in base or cur != last.get(i):
+                    base[i] = cur  # first tick, or the game wrote a new value
+                factor = st.get("value") if w["multiply"] == "slider" else w["multiply"]
+                if not isinstance(factor, (int, float)):
+                    continue
+                v = base[i] * factor
+                if vt not in ("float", "double"):
+                    v = int(v)
+                last[i] = unpack_value(vt, pack_value(vt, v))  # as stored (float rounding)
+            else:
+                v = w["value"]
+            self.proc.write(a, pack_value(vt, v))
+
     def _cheat_value(self, c: dict, st: dict):
         """What a frozen cheat writes this tick."""
         if c.get("value_path"):  # e.g. durability = the held item's own max uses
@@ -310,9 +418,12 @@ class Engine:
         for c in (t or {}).get("cheats", []):
             a = str(c.get("address", ""))
             kind, sep, rest = a.partition(":")
+            if sep and kind.lower() == "ue":
+                heads.add(("ue", ""))  # detect the engine layout and name pool up front
+                continue
             if not sep or kind.lower() not in ("mono", "il2cpp"):
                 continue
-            h = rest.split(">")[0].strip()
+            h = re.sub(r"\{.*?\}|\[.*?\]", "", rest.split(">")[0].strip())  # Map{Svc}, list[0]
             h = h[1:] if h.startswith("@") else h.rpartition(".")[0]
             if h:
                 heads.add((kind.lower(), h))
@@ -323,6 +434,9 @@ class Engine:
             self._warming = True
             try:
                 for kind, h in heads:
+                    if kind == "ue":
+                        proc.unreal().lay
+                        continue
                     (proc.mono() if kind == "mono" else proc.il2cpp()).find_class(h)
                 self._log("Game data ready")
             except Exception as e:
@@ -349,6 +463,21 @@ class Engine:
                     ok = proc.write(addr, orig) if orig else True
                 if not ok:
                     raise RuntimeError("Patch write failed")
+            elif "writes" in c:
+                if on != st["on"]:
+                    self._apply_writes(c, st, on)
+            elif self._is_multi(c):  # written each tick; fixed-value toggles restore per address
+                st.pop("seen", None)  # never_decrease starts from the counts you have now
+                vt = c.get("value_type", "4 bytes")
+                restore = c.get("restore", c.get("type", "toggle") in ("toggle", "slider")) \
+                    and not c.get("never_decrease") and not c.get("value_path")
+                if on and not st["on"]:
+                    st["orig_multi"] = [(a, proc.read_value(a, vt)) for a in
+                                        self._resolve_many(c["address"]) if a is not None]
+                elif not on and st["on"] and restore:
+                    for a, v in st.pop("orig_multi", None) or []:
+                        if v is not None:
+                            proc.write_value(a, vt, v)
             else:
                 try:
                     addr = self._cheat_addr(c)  # fail now, not silently in the loop
@@ -373,7 +502,14 @@ class Engine:
             c = self._cheat(cheat_id)
             st = self.cheat_state[cheat_id]
             st["value"] = value
-            if apply and self.proc and self.proc.alive():
+            if "writes" in c:  # applied by the freeze loop while switched on
+                return
+            if apply and self.proc and self.proc.alive() and self._is_multi(c):
+                for a in self._resolve_many(c["address"]):
+                    if a is not None:
+                        self.proc.write_value(a, c.get("value_type", "4 bytes"), value)
+                self._log(f"{c['name']} = {value}")
+            elif apply and self.proc and self.proc.alive():
                 try:
                     addr = self._cheat_addr(c)
                 except RuntimeError:
@@ -433,6 +569,12 @@ class Engine:
                     if not st or not st["on"] or "patch" in c:
                         continue
                     try:
+                        if "writes" in c:
+                            self._write_fields(c, st)
+                            continue
+                        if self._is_multi(c):
+                            self._write_multi(c, st)
+                            continue
                         val = self._cheat_value(c, st)
                         if val is not None:
                             self.proc.write(self._cheat_addr(c),

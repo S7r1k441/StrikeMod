@@ -365,6 +365,13 @@ class Process:
             self._mono = Mono(self)
         return self._mono
 
+    def unreal(self):
+        """Unreal Engine object/property resolver for this process (see unreal.py)."""
+        if getattr(self, "_unreal", None) is None:
+            from .unreal import Unreal
+            self._unreal = Unreal(self)
+        return self._unreal
+
     def il2cpp(self):
         """Unity IL2CPP class/field resolver for this process (see il2cpp.py)."""
         if getattr(self, "_il2cpp", None) is None:
@@ -372,26 +379,66 @@ class Process:
             self._il2cpp = Il2Cpp(self)
         return self._il2cpp
 
+    def resolve_all(self, expr: str) -> list[int]:
+        """Every address an expression names: one for most, one per element for a
+        Mono `list[*]` path. Empty when it can't be resolved yet."""
+        e = expr.strip().replace(" ", "")
+        if e.lower().startswith("mono:") and "[*]" in e:
+            from .mono import MonoError
+            try:
+                return self.mono().resolve_all(e[5:])
+            except MonoError as ex:
+                if "not found" in str(ex):
+                    raise ValueError(str(ex))
+                return []
+        if e.lower().startswith("ue:") and "[*]" in e:
+            from .unreal import UEError
+            try:
+                return self.unreal().resolve_all(e[3:])
+            except UEError as ex:
+                if "not found" in str(ex):
+                    raise ValueError(str(ex))
+                return []
+        a = self.resolve(e)
+        return [] if a is None else [a]
+
     def resolve(self, expr: str) -> int | None:
         expr = expr.strip().replace(" ", "")
         if not expr:
             return None
-        if expr.lower().startswith("il2cpp:"):
+        if expr.lower().startswith(("il2cpp:", "mono:", "ue:")):
+            kind, _, body = expr.partition(":")
+            body, extra = _split_tail_offset(body)  # e.g. ...>jetFuel+4 (a field inside a struct)
+            a = self._resolve_named(kind.lower(), body)
+            return None if a is None else a + extra
+        return self._resolve_plain(expr)
+
+    def _resolve_named(self, kind: str, body: str) -> int | None:
+        if kind == "ue":
+            from .unreal import UEError
+            try:
+                return self.unreal().resolve(body)
+            except UEError as e:
+                if "not found" in str(e):
+                    raise ValueError(str(e))
+                return None
+        if kind == "il2cpp":
             from .il2cpp import Il2CppError
             try:
-                return self.il2cpp().resolve(expr[7:])
+                return self.il2cpp().resolve(body)
             except Il2CppError as e:
                 if "not found" in str(e):
                     raise ValueError(str(e))
                 return None
-        if expr.lower().startswith("mono:"):
-            from .mono import MonoError
-            try:
-                return self.mono().resolve(expr[5:])
-            except MonoError as e:
-                if "not found" in str(e):
-                    raise ValueError(str(e))
-                return None  # null pointer on the way: not loaded in yet
+        from .mono import MonoError
+        try:
+            return self.mono().resolve(body)
+        except MonoError as e:
+            if "not found" in str(e):
+                raise ValueError(str(e))
+            return None  # null pointer on the way: not loaded in yet
+
+    def _resolve_plain(self, expr: str) -> int | None:
         while "[" in expr:
             j = expr.find("]")
             if j < 0:
@@ -414,10 +461,25 @@ class Process:
             total = total - val if sign == "-" else total + val
         return total
 
+    def creation(self):
+        """Bethesda Creation Engine helpers ($player, form(), inv(), av(); see creation.py)."""
+        if getattr(self, "_creation", None) is None:
+            from .creation import Creation
+            self._creation = Creation(self)
+        return self._creation
+
     def _term(self, term: str) -> int | None:
         t = term.strip('"')
         if re.fullmatch(r"(0x)?[0-9a-fA-F]+", t):
             return int(t, 16)
+        if t.startswith("$") or "(" in t:
+            from .creation import CreationError
+            try:
+                return self.creation().term(t)
+            except CreationError as e:
+                if "unknown" in str(e) or "bad term" in str(e) or "profile" in str(e):
+                    raise ValueError(str(e))
+                return None  # not loaded in yet / item not owned
         m = self.module(t)
         if m is None:
             raise ValueError(f"unknown module or bad number: {t}")
@@ -448,6 +510,16 @@ VK = {**{f"F{i}": 0x6F + i for i in range(1, 25)},
       "INSERT": 0x2D, "DELETE": 0x2E, "HOME": 0x24, "END": 0x23, "PAGEUP": 0x21,
       "PAGEDOWN": 0x22, "NUMADD": 0x6B, "NUMSUB": 0x6D, "NUMMUL": 0x6A, "NUMDIV": 0x6F}
 MODS = {"CTRL": 0x11, "SHIFT": 0x10, "ALT": 0x12}
+
+
+def _split_tail_offset(body: str) -> tuple[str, int]:
+    """'A.b>c>field+4' -> ('A.b>c>field', 4). Field names never contain + or -."""
+    last = body.rsplit(">", 1)[-1]
+    m = re.search(r"([+-])(?:0x)?([0-9A-Fa-f]+)$", last)
+    if not m or m.start() == 0:
+        return body, 0
+    n = int(m.group(2), 16)
+    return body[:len(body) - len(m.group(0))], -n if m.group(1) == "-" else n
 
 
 def hotkey_down(combo: str) -> bool:
