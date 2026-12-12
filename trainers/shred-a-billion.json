@@ -207,6 +207,17 @@
       "value_type": "byte",
       "value": 1,
       "description": "The game's own dev cheat for the bucket tool"
+    },
+    {
+      "id": "backpack",
+      "name": "Infinite Backpack",
+      "category": "Tools",
+      "type": "toggle",
+      "address": "il2cpp:Game.Core.Services.Map{ToolService}>Stats>bagCapacity",
+      "value_type": "double",
+      "value": 1000000000000,
+      "description": "Bag holds a trillion bills, so it never fills up. Your real capacity comes back when switched off",
+      "hotkey": "F7"
     }
   ]
 }
