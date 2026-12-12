@@ -94,6 +94,16 @@
       "tier": "pro"
     },
     {
+      "id": "profpoints",
+      "name": "Set Proficiency Points",
+      "category": "Progress",
+      "type": "number",
+      "address": "il2cpp:Game.Core.Services.Map{ProficiencyService}>_points",
+      "value_type": "4 bytes",
+      "default": 9999,
+      "description": "Enough to learn every proficiency. Pair with Set Money and the game's Buy All in the upgrades screen to max everything"
+    },
+    {
       "id": "speed",
       "name": "Move Speed",
       "category": "Player",
@@ -218,6 +228,41 @@
       "value": 1000000000000,
       "description": "Bag holds a trillion bills, so it never fills up. Your real capacity comes back when switched off",
       "hotkey": "F7"
+    },
+    {
+      "id": "nocooldown",
+      "name": "No Signature Move Cooldowns",
+      "category": "Tools",
+      "type": "toggle",
+      "writes": [
+        {
+          "address": "il2cpp:Game.Core.Services.Map{ToolService}>_abil+4",
+          "value_type": "float",
+          "multiply": 0.01
+        },
+        {
+          "address": "il2cpp:Game.Core.Services.Map{ToolService}>_abil+10",
+          "value_type": "float",
+          "multiply": 0.01
+        },
+        {
+          "address": "il2cpp:Game.Core.Services.Map{ToolService}>_abil+1C",
+          "value_type": "float",
+          "multiply": 0.01
+        },
+        {
+          "address": "il2cpp:Game.Core.Services.Map{ToolService}>_abil+28",
+          "value_type": "float",
+          "multiply": 0.01
+        },
+        {
+          "address": "il2cpp:Game.Core.Services.Map{ToolService}>_abil+34",
+          "value_type": "float",
+          "multiply": 0.01
+        }
+      ],
+      "description": "Armful, Heave, Pound, Twister and Rally recharge almost instantly. A cooldown already running when you switch it on finishes normally",
+      "hotkey": "F8"
     }
   ]
 }
